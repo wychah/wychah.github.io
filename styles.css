@@ -222,6 +222,11 @@ video {
 .hero-video {
   object-fit: cover;
   background: #111;
+  transition: opacity 500ms ease;
+}
+
+.hero-video.is-switching {
+  opacity: 0.25;
 }
 
 .hero-scrim {

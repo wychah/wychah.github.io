@@ -3,6 +3,47 @@ const header = document.querySelector(".site-header");
 const themeButton = document.querySelector(".theme-toggle");
 const menuButton = document.querySelector(".menu-toggle");
 const mobileNav = document.querySelector(".mobile-nav");
+const heroVideo = document.querySelector(".hero-video");
+
+const heroVideos = [
+  "video_mocap/shot1.mp4",
+  "motion_generation/c.mp4",
+  "motion_recover/修复模型对比p.mp4"
+];
+let heroVideoIndex = 0;
+let heroSwitchTimer;
+
+function playHeroVideo(index) {
+  if (!heroVideo || heroVideos.length < 2) return;
+
+  heroVideoIndex = (index + heroVideos.length) % heroVideos.length;
+  heroVideo.classList.add("is-switching");
+
+  window.setTimeout(() => {
+    heroVideo.src = heroVideos[heroVideoIndex];
+    heroVideo.load();
+    heroVideo.play().catch(() => {});
+    heroVideo.classList.remove("is-switching");
+  }, 350);
+}
+
+function scheduleHeroVideo() {
+  if (!heroVideo || heroVideos.length < 2) return;
+  window.clearTimeout(heroSwitchTimer);
+  heroSwitchTimer = window.setTimeout(() => {
+    playHeroVideo(heroVideoIndex + 1);
+    scheduleHeroVideo();
+  }, 9000);
+}
+
+if (heroVideo && heroVideos.length > 1) {
+  heroVideo.addEventListener("ended", () => {
+    playHeroVideo(heroVideoIndex + 1);
+    scheduleHeroVideo();
+  });
+  heroVideo.addEventListener("loadeddata", scheduleHeroVideo);
+  scheduleHeroVideo();
+}
 
 function setTheme(theme) {
   root.dataset.theme = theme;
