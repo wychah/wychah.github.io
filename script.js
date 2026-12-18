@@ -6,9 +6,8 @@ const mobileNav = document.querySelector(".mobile-nav");
 const heroVideo = document.querySelector(".hero-video");
 
 const heroVideos = [
-  "video_mocap/shot1.mp4",
-  "motion_generation/c.mp4",
-  "motion_recover/修复模型对比p.mp4"
+  "video_mocap/BTL07_V4_review.mp4",
+  "video_mocap/shot1.mp4"
 ];
 let heroVideoIndex = 0;
 let heroSwitchTimer;
