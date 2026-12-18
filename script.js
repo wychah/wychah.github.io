@@ -7,6 +7,8 @@ const heroVideo = document.querySelector(".hero-video");
 
 const heroVideos = [
   "video_mocap/BTL07_V4_review.mp4",
+  "video_mocap/OKC_HOU_pxp_7.mp4",
+  "video_mocap/OKC_HOU_7_Demo_V3.mp4",
   "video_mocap/shot1.mp4"
 ];
 let heroVideoIndex = 0;
